@@ -1,0 +1,31 @@
+﻿<Page x:Class="Marketplace.Pages.Admin.OrdersAdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      Title="Все заказы">
+    <DockPanel Margin="15">
+        <DataGrid x:Name="dg" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding OrderDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="130"/>
+                <DataGridTextColumn Header="Пользователь" Binding="{Binding Users.Login}" Width="*"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalSum, StringFormat={}{0} ₽}"/>
+                <DataGridTextColumn Header="Доставка" Binding="{Binding DeliveryType}"/>
+                <DataGridTemplateColumn Header="Статус" Width="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox ItemsSource="{Binding DataContext.Statuses, RelativeSource={RelativeSource AncestorType=Page}}"
+                                      SelectedItem="{Binding Status, UpdateSourceTrigger=PropertyChanged}"
+                                      SelectionChanged="Status_Changed" Tag="{Binding Id}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Детали" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="👁️" Click="Details_Click" Tag="{Binding Id}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>

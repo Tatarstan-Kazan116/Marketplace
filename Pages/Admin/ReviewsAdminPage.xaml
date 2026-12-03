@@ -1,0 +1,21 @@
+﻿<Page x:Class="Marketplace.Pages.Admin.ReviewsAdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      Title="Отзывы">
+    <DataGrid x:Name="dg" AutoGenerateColumns="False" CanUserAddRows="False" Margin="15">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+            <DataGridTextColumn Header="Пользователь" Binding="{Binding Users.Login}"/>
+            <DataGridTextColumn Header="Товар" Binding="{Binding Products.Name}" Width="*"/>
+            <DataGridTextColumn Header="Оценка" Binding="{Binding Score}"/>
+            <DataGridTextColumn Header="Отзыв" Binding="{Binding CommentText}" Width="*"/>
+            <DataGridTextColumn Header="Дата" Binding="{Binding ReviewDate, StringFormat={}{0:dd.MM.yyyy}}"/>
+            <DataGridTemplateColumn Header="Действие" Width="100">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <Button Content="🗑️ Удалить" Click="Delete_Click" Tag="{Binding Id}" Background="#dc2626"/>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </DataGrid.Columns>
+    </DataGrid>
+</Page>

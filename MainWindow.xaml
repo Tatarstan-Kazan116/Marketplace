@@ -1,0 +1,36 @@
+﻿<Window x:Class="Marketplace.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Title="Маркетплейс" Height="650" Width="1000" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Верхняя панель -->
+        <Border DockPanel.Dock="Top" Background="#1e40af" Padding="10">
+            <DockPanel>
+                <TextBlock Text="🛒 Маркетплейс" Foreground="White" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <TextBlock x:Name="lblUser" Foreground="White" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <Button Content="Выйти" Click="Logout_Click" Background="#dc2626"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Боковое меню -->
+        <Border DockPanel.Dock="Left" Background="#f3f4f6" Width="200">
+            <StackPanel Margin="10">
+                <Button Content="📦 Каталог" Click="GoCatalog" Margin="0,3"/>
+                <Button Content="⭐ Избранное" Click="GoFavorites" Margin="0,3"/>
+                <Button Content="🛍️ Корзина" Click="GoCart" Margin="0,3"/>
+                <Button Content="📜 История заказов" Click="GoOrders" Margin="0,3"/>
+                <Separator Margin="0,10"/>
+                <TextBlock Text="АДМИН-ПАНЕЛЬ" FontWeight="Bold" Foreground="#6b7280" Margin="0,5"/>
+                <Button x:Name="btnAdminProducts" Content="Товары" Click="GoAdminProducts" Margin="0,3" Visibility="Collapsed"/>
+                <Button x:Name="btnAdminCategories" Content="Категории" Click="GoAdminCategories" Margin="0,3" Visibility="Collapsed"/>
+                <Button x:Name="btnAdminPVZ" Content="ПВЗ" Click="GoAdminPVZ" Margin="0,3" Visibility="Collapsed"/>
+                <Button x:Name="btnAdminOrders" Content="Заказы" Click="GoAdminOrders" Margin="0,3" Visibility="Collapsed"/>
+                <Button x:Name="btnAdminReviews" Content="Отзывы" Click="GoAdminReviews" Margin="0,3" Visibility="Collapsed"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Контент -->
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Background="White"/>
+    </DockPanel>
+</Window>

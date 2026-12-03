@@ -1,0 +1,28 @@
+﻿<Page x:Class="Marketplace.Pages.Admin.ProductsAdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      Title="Управление товарами">
+    <DockPanel Margin="15">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="+ Добавить товар" Click="Add_Click" Background="#059669"/>
+        </StackPanel>
+        <DataGrid x:Name="dg" AutoGenerateColumns="False" CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}"/>
+                <DataGridCheckBoxColumn Header="Доступен" Binding="{Binding IsAvailable}"/>
+                <DataGridTemplateColumn Header="Действия" Width="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="✏️" Click="Edit_Click" Tag="{Binding Id}" Margin="0,0,5,0"/>
+                                <Button Content="🗑️" Click="Delete_Click" Tag="{Binding Id}" Background="#dc2626"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Page>

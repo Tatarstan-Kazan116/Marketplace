@@ -1,0 +1,31 @@
+﻿<Page x:Class="Marketplace.Pages.OrderHistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      Title="История заказов">
+    <DockPanel Margin="15">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center"/>
+            <Button Content="Сначала новые" Click="SortNew_Click" Margin="10,0,5,0"/>
+            <Button Content="Сначала старые" Click="SortOld_Click" Background="Gray"/>
+        </StackPanel>
+        <ListBox x:Name="lstOrders">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#e5e7eb" BorderThickness="1" Padding="12" Margin="3" CornerRadius="5">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TotalSum, StringFormat={}{0} ₽}" FontWeight="Bold" HorizontalAlignment="Right"/>
+                                <TextBlock Text="{Binding Status}" Foreground="#2563eb" HorizontalAlignment="Right" Margin="0,3,0,0"/>
+                                <Button Content="Подробнее" Click="Details_Click" Tag="{Binding Id}" Margin="0,5,0,0"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Id, StringFormat=Заказ №{0}}" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Text="{Binding OrderDate, StringFormat=Дата: {0:dd.MM.yyyy HH:mm}}" Foreground="Gray"/>
+                                <TextBlock Text="{Binding DeliveryType, StringFormat=Доставка: {0}}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Page>

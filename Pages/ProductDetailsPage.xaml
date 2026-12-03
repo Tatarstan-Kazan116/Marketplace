@@ -1,0 +1,57 @@
+﻿<Page x:Class="Marketplace.Pages.ProductDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      Title="Товар">
+    <ScrollViewer>
+        <StackPanel Margin="20">
+            <Button Content="← Назад к каталогу" Click="Back_Click" HorizontalAlignment="Left" Background="Gray"/>
+            <Grid Margin="0,15,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="350"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border BorderBrush="#e5e7eb" BorderThickness="1" CornerRadius="5">
+                    <Image x:Name="imgProduct" Stretch="UniformToFill" Height="350"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                    <TextBlock x:Name="lblName" FontSize="24" FontWeight="Bold"/>
+                    <TextBlock x:Name="lblPrice" FontSize="22" Foreground="#059669" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="lblRating" FontSize="14" Foreground="#f59e0b" Margin="0,5,0,0"/>
+                    <TextBlock x:Name="lblStock" Margin="0,5,0,0"/>
+                    <TextBlock x:Name="lblPack" Margin="0,3,0,0" Foreground="Gray"/>
+                    <TextBlock x:Name="lblCategory" Margin="0,3,0,0" Foreground="Gray"/>
+                    <Separator Margin="0,10"/>
+                    <TextBlock Text="Описание:" FontWeight="Bold"/>
+                    <TextBlock x:Name="lblDesc" TextWrapping="Wrap" Margin="0,5,0,15"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="txtQty" Width="80" Text="1"/>
+                        <Button Content="🛒 В корзину" Click="AddToCart_Click" Margin="10,0,0,0"/>
+                        <Button x:Name="btnFav" Content="⭐ В избранное" Click="ToggleFav_Click" Margin="10,0,0,0" Background="#f59e0b"/>
+                    </StackPanel>
+                    <Button Content="⚡ Купить сейчас" Click="BuyNow_Click" Margin="0,10,0,0" Background="#dc2626"/>
+                </StackPanel>
+            </Grid>
+
+            <Separator Margin="0,20"/>
+            <TextBlock Text="Отзывы" FontSize="20" FontWeight="Bold"/>
+            <StackPanel x:Name="pnlReviews" Margin="0,10,0,0"/>
+
+            <Border x:Name="pnlAddReview" Background="#f9fafb" Padding="15" Margin="0,15,0,0" CornerRadius="5">
+                <StackPanel>
+                    <TextBlock Text="Оставить отзыв:" FontWeight="Bold"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,5,0,5">
+                        <TextBlock Text="Оценка:"/>
+                        <ComboBox x:Name="cmbScore" Width="60" Margin="10,0,0,0">
+                            <ComboBoxItem Content="1"/>
+                            <ComboBoxItem Content="2"/>
+                            <ComboBoxItem Content="3" IsSelected="True"/>
+                            <ComboBoxItem Content="4"/>
+                            <ComboBoxItem Content="5"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <TextBox x:Name="txtReview" Height="60" TextWrapping="Wrap"/>
+                    <Button Content="Отправить отзыв" Click="AddReview_Click" HorizontalAlignment="Left" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

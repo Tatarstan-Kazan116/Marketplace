@@ -1,0 +1,40 @@
+﻿<Page x:Class="Marketplace.Pages.CatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      Title="Каталог">
+    <DockPanel Margin="15">
+        <!-- Фильтры -->
+        <Border DockPanel.Dock="Top" Background="#f9fafb" Padding="10" Margin="0,0,0,10" CornerRadius="5">
+            <WrapPanel>
+                <TextBox x:Name="txtSearch" Width="200" Margin="0,0,10,0"/>
+                <ComboBox x:Name="cmbCategory" Width="150" Margin="0,0,10,0" DisplayMemberPath="Name"/>
+                <TextBox x:Name="txtMin" Width="80" Margin="0,0,5,0"/>
+                <TextBlock Text="—" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <TextBox x:Name="txtMax" Width="80" Margin="0,0,10,0"/>
+                <Button Content="🔍 Найти" Click="Search_Click"/>
+                <Button Content="Сбросить" Click="Reset_Click" Background="Gray" Margin="10,0,0,0"/>
+            </WrapPanel>
+        </Border>
+
+        <!-- Список товаров -->
+        <ListBox x:Name="lstProducts" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#e5e7eb" BorderThickness="1" CornerRadius="5" Margin="5" Padding="10" Width="220">
+                        <StackPanel>
+                            <Image Source="{Binding ImagePath}" Height="130" Stretch="UniformToFill"/>
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,5,0,3"/>
+                            <TextBlock Text="{Binding Price, StringFormat={}{0} ₽}" Foreground="#059669" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding StockQuantity, StringFormat=На складе: {0} шт.}" FontSize="11" Foreground="Gray"/>
+                            <Button Content="Подробнее" Click="Details_Click" Margin="0,5,0,0" Tag="{Binding Id}"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</Page>
