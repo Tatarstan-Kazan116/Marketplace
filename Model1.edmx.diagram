@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="15b1055dee154b67b68c489176c58592" Name="Diagram1">
+        <EntityTypeShape EntityType="MarketplaceDBModel.CartItems" Width="1.5" PointX="7.5" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Carts" Width="1.5" PointX="5.25" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Categories" Width="1.5" PointX="3.75" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Favorites" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.OrderItems" Width="1.5" PointX="7.5" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Orders" Width="1.5" PointX="5.25" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.PickupPoints" Width="1.5" PointX="3" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Products" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Reviews" Width="1.5" PointX="8.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Roles" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MarketplaceDBModel.Users" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__CartItems__CartI__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__CartItems__Produ__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Carts__UserId__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Products__Catego__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Favorites__Produ__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Favorites__UserI__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__OrderItem__Order__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__OrderItem__Produ__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Orders__PickupPo__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Orders__UserId__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Reviews__Product__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Reviews__UserId__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="MarketplaceDBModel.FK__Users__RoleId__3B75D760" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
