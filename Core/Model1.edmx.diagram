@@ -4,32 +4,32 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="08f86217e49e45aabbbf048010d0eee6" Name="Diagram1">
-        <EntityTypeShape EntityType="MarketplaceDBModel.CartItems" Width="1.5" PointX="7.5" PointY="8.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Carts" Width="1.5" PointX="5.25" PointY="8.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Categories" Width="1.5" PointX="3.75" PointY="3" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Favorites" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.OrderItems" Width="1.5" PointX="7.5" PointY="12.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Orders" Width="1.5" PointX="5.25" PointY="12" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.PickupPoints" Width="1.5" PointX="3" PointY="12.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Products" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Reviews" Width="1.5" PointX="8.25" PointY="4.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Roles" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="MarketplaceDBModel.Users" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__CartItems__CartI__4D94879B" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__CartItems__Produ__4E88ABD4" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Carts__UserId__49C3F6B7" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Products__Catego__440B1D61" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Favorites__Produ__5CD6CB2B" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Favorites__UserI__5BE2A6F2" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__OrderItem__Order__571DF1D5" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__OrderItem__Produ__5812160E" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Orders__PickupPo__5441852A" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Orders__UserId__534D60F1" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Reviews__Product__628FA481" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Reviews__UserId__619B8048" ManuallyRouted="false" />
-        <AssociationConnector Association="MarketplaceDBModel.FK__Users__RoleId__3B75D760" ManuallyRouted="false" />
+      <Diagram DiagramId="4d7ca122bd1147c380294234c9e66bbb" Name="Diagram1">
+        <EntityTypeShape EntityType="Marketplace.CartItems" Width="1.5" PointX="7.5" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Carts" Width="1.5" PointX="5.25" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Categories" Width="1.5" PointX="3.75" PointY="3" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Favorites" Width="1.5" PointX="5.25" PointY="5.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.OrderItems" Width="1.5" PointX="7.5" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Orders" Width="1.5" PointX="5.25" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.PickupPoints" Width="1.5" PointX="3" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Products" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Reviews" Width="1.5" PointX="8.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Roles" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.sysdiagrams" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="Marketplace.Users" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <AssociationConnector Association="Marketplace.FK__CartItems__CartI__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__CartItems__Produ__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Carts__UserId__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Products__Catego__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Favorites__Produ__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Favorites__UserI__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__OrderItem__Order__571DF1D5" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__OrderItem__Produ__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Orders__PickupPo__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Orders__UserId__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Reviews__Product__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Reviews__UserId__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="Marketplace.FK__Users__RoleId__3B75D760" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

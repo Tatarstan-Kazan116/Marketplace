@@ -4,7 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Security.Cryptography;
-
+using System.Data.Entity;
+using Core;
 
 namespace Marketplace
 {
