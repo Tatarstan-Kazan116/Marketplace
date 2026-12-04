@@ -7,23 +7,24 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Marketplace
+namespace Core
 {
     using System;
     using System.Collections.Generic;
     
-    public partial class Categories
+    public partial class Carts
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Categories()
+        public Carts()
         {
-            this.Products = new HashSet<Products>();
+            this.CartItems = new HashSet<CartItems>();
         }
     
         public int Id { get; set; }
-        public string Name { get; set; }
+        public int UserId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Products> Products { get; set; }
+        public virtual ICollection<CartItems> CartItems { get; set; }
+        public virtual Users Users { get; set; }
     }
 }

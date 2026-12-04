@@ -7,31 +7,23 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Marketplace
+namespace Core
 {
     using System;
     using System.Collections.Generic;
     
-    public partial class Orders
+    public partial class Roles
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Orders()
+        public Roles()
         {
-            this.OrderItems = new HashSet<OrderItems>();
+            this.Users = new HashSet<Users>();
         }
     
         public int Id { get; set; }
-        public int UserId { get; set; }
-        public System.DateTime OrderDate { get; set; }
-        public decimal TotalSum { get; set; }
-        public string DeliveryType { get; set; }
-        public string DeliveryAddress { get; set; }
-        public Nullable<int> PickupPointId { get; set; }
-        public string Status { get; set; }
+        public string RoleName { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<OrderItems> OrderItems { get; set; }
-        public virtual PickupPoints PickupPoints { get; set; }
-        public virtual Users Users { get; set; }
+        public virtual ICollection<Users> Users { get; set; }
     }
 }

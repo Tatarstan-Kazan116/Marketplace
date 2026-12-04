@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="15b1055dee154b67b68c489176c58592" Name="Diagram1">
+      <Diagram DiagramId="08f86217e49e45aabbbf048010d0eee6" Name="Diagram1">
         <EntityTypeShape EntityType="MarketplaceDBModel.CartItems" Width="1.5" PointX="7.5" PointY="8.5" IsExpanded="true" />
         <EntityTypeShape EntityType="MarketplaceDBModel.Carts" Width="1.5" PointX="5.25" PointY="8.75" IsExpanded="true" />
         <EntityTypeShape EntityType="MarketplaceDBModel.Categories" Width="1.5" PointX="3.75" PointY="3" IsExpanded="true" />
