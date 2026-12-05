@@ -1,6 +1,7 @@
 ﻿<Window x:Class="Marketplace.RegisterWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        Title="Регистрация" Height="400" Width="400" WindowStartupLocation="CenterScreen">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация" Height="400" Width="400">
     <StackPanel Margin="30" VerticalAlignment="Center">
         <TextBlock Text="Регистрация" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
         <TextBlock Text="Логин:"/>
