@@ -1,30 +1,27 @@
-﻿using Core;
-using System;
-using System.Data.SqlClient;
-using System.Windows;
+﻿using System;
+using System.Windows.Input;
 
 namespace Marketplace
 {
-    public partial class RegisterWindow : Window
+    public class RelayCommand : ICommand
     {
-        public RegisterWindow() { InitializeComponent(); }
+        private readonly Action<object> _execute;
+        private readonly Func<object, bool> _canExecute;
 
-        private void Register_Click(object sender, RoutedEventArgs e)
+        public RelayCommand(Action<object> execute, Func<object, bool> canExecute = null)
         {
-            try
-            {
-                Core.Core.Register(txtLogin.Text, txtPassword.Password, txtPassword2.Password);
-                MessageBox.Show("Регистрация успешна! Войдите в систему.");
-                new LoginWindow().Show();
-                this.Close();
-            }
-            catch (Exception ex) { lblError.Text = ex.Message; }
+            _execute = execute;
+            _canExecute = canExecute;
         }
 
-        private void Back_Click(object sender, RoutedEventArgs e)
+        public event EventHandler CanExecuteChanged
         {
-            new LoginWindow().Show();
-            this.Close();
+            add { CommandManager.RequerySuggested += value; }
+            remove { CommandManager.RequerySuggested -= value; }
         }
+
+        public bool CanExecute(object parameter) => _canExecute == null || _canExecute(parameter);
+
+        public void Execute(object parameter) => _execute(parameter);
     }
 }

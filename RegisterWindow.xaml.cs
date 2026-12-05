@@ -1,7 +1,6 @@
-﻿using Core;
-using System;
-using System.Data.SqlClient;
+﻿using System;
 using System.Windows;
+using Core;
 
 namespace Marketplace
 {
