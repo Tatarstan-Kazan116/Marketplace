@@ -11,7 +11,7 @@ namespace Marketplace.Pages
         public CatalogPage()
         {
             InitializeComponent();
-            cmbCategory.ItemsSource = Core.Core.GetCategories();
+            cmbCategory.ItemsSource = Core.GetCategories();
             cmbCategory.Items.Insert(0, new Categories { Id = 0, Name = "Все категории" });
             cmbCategory.SelectedIndex = 0;
             LoadProducts();
@@ -24,7 +24,7 @@ namespace Marketplace.Pages
             decimal? min = decimal.TryParse(txtMin.Text, out var m1) ? m1 : (decimal?)null;
             decimal? max = decimal.TryParse(txtMax.Text, out var m2) ? m2 : (decimal?)null;
 
-            lstProducts.ItemsSource = Core.Core.GetProducts(txtSearch.Text, catId, min, max);
+            lstProducts.ItemsSource = Core.GetProducts(txtSearch.Text, catId, min, max);
         }
 
         private void Search_Click(object sender, RoutedEventArgs e) => LoadProducts();

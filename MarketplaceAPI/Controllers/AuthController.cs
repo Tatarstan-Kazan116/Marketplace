@@ -18,7 +18,7 @@ namespace MarketplaceAPI.Controllers
         {
             try
             {
-                var user = Core.Core.Register(dto.Login, dto.Password, dto.ConfirmPassword);
+                var user = Core.Register(dto.Login, dto.Password, dto.ConfirmPassword);
                 return Ok(new UserResponseDto
                 {
                     Id = user.Id,
@@ -35,7 +35,7 @@ namespace MarketplaceAPI.Controllers
         {
             try
             {
-                var user = Core.Core.Login(dto.Login, dto.Password);
+                var user = Core.Login(dto.Login, dto.Password);
                 return Ok(new UserResponseDto
                 {
                     Id = user.Id,

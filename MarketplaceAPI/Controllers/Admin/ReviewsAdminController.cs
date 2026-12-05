@@ -16,7 +16,7 @@ namespace MarketplaceAPI.Controllers.Admin
         public IHttpActionResult GetAll()
         {
             RequireAdmin();
-            return Ok(Core.Core.Context.Reviews.Select(r => new
+            return Ok(Core.Context.Reviews.Select(r => new
             {
                 r.Id,
                 UserName = r.Users.Login,
@@ -28,6 +28,6 @@ namespace MarketplaceAPI.Controllers.Admin
         }
 
         [HttpDelete, Route("{id:int}")]
-        public IHttpActionResult Delete(int id) { RequireAdmin(); Core.Core.DeleteReview(id); return Ok(); }
+        public IHttpActionResult Delete(int id) { RequireAdmin(); Core.DeleteReview(id); return Ok(); }
     }
 }

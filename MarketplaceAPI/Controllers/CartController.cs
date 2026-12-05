@@ -19,7 +19,7 @@ namespace MarketplaceAPI.Controllers
         public IHttpActionResult GetCart()
         {
             RequireUser();
-            var cart = Core.Core.GetUserCart();
+            var cart = Core.GetUserCart();
             var items = cart.CartItems.Select(ci => new CartItemDto
             {
                 Id = ci.Id,
@@ -30,20 +30,20 @@ namespace MarketplaceAPI.Controllers
                 Quantity = ci.Quantity,
                 Sum = ci.Products.Price * ci.Quantity
             });
-            return Ok(new { Items = items, Total = Core.Core.GetCartTotal() });
+            return Ok(new { Items = items, Total = Core.GetCartTotal() });
         }
 
         [HttpPost, Route("add")]
         public IHttpActionResult Add([FromBody] AddToCartDto dto)
         {
-            try { RequireUser(); Core.Core.AddToCart(dto.ProductId, dto.Quantity); return Ok(); }
+            try { RequireUser(); Core.AddToCart(dto.ProductId, dto.Quantity); return Ok(); }
             catch (Exception ex) { return BadRequest(ex.Message); }
         }
 
         [HttpPut, Route("{id:int}")]
         public IHttpActionResult Update(int id, [FromBody] UpdateCartItemDto dto)
         {
-            try { RequireUser(); Core.Core.UpdateCartItem(id, dto.Quantity); return Ok(); }
+            try { RequireUser(); Core.UpdateCartItem(id, dto.Quantity); return Ok(); }
             catch (Exception ex) { return BadRequest(ex.Message); }
         }
 
@@ -51,7 +51,7 @@ namespace MarketplaceAPI.Controllers
         public IHttpActionResult Remove(int id)
         {
             RequireUser();
-            Core.Core.RemoveCartItem(id);
+            Core.RemoveCartItem(id);
             return Ok();
         }
     }

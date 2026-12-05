@@ -13,12 +13,12 @@ namespace MarketplaceAPI.Controllers.Admin
     public class CategoriesAdminController : ApiControllerBase
     {
         [HttpPost, Route("")]
-        public IHttpActionResult Create([FromBody] string name) { RequireAdmin(); Core.Core.AddCategory(name); return Ok(); }
+        public IHttpActionResult Create([FromBody] string name) { RequireAdmin(); Core.AddCategory(name); return Ok(); }
 
         [HttpPut, Route("{id:int}")]
-        public IHttpActionResult Update(int id, [FromBody] string name) { RequireAdmin(); Core.Core.UpdateCategory(id, name); return Ok(); }
+        public IHttpActionResult Update(int id, [FromBody] string name) { RequireAdmin(); Core.UpdateCategory(id, name); return Ok(); }
 
         [HttpDelete, Route("{id:int}")]
-        public IHttpActionResult Delete(int id) { RequireAdmin(); Core.Core.DeleteCategory(id); return Ok(); }
+        public IHttpActionResult Delete(int id) { RequireAdmin(); Core.DeleteCategory(id); return Ok(); }
     }
 }

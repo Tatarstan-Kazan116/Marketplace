@@ -20,7 +20,7 @@ namespace MarketplaceAPI.Controllers
             try
             {
                 RequireUser();
-                var order = Core.Core.Checkout(dto.DeliveryType, dto.PickupPointId, dto.Address);
+                var order = Core.Checkout(dto.DeliveryType, dto.PickupPointId, dto.Address);
                 return Ok(MapOrder(order));
             }
             catch (Exception ex) { return BadRequest(ex.Message); }
@@ -32,7 +32,7 @@ namespace MarketplaceAPI.Controllers
             try
             {
                 RequireUser();
-                var order = Core.Core.BuyNow(dto.ProductId, dto.Quantity, dto.DeliveryType, dto.PickupPointId, dto.Address);
+                var order = Core.BuyNow(dto.ProductId, dto.Quantity, dto.DeliveryType, dto.PickupPointId, dto.Address);
                 return Ok(MapOrder(order));
             }
             catch (Exception ex) { return BadRequest(ex.Message); }
@@ -42,16 +42,16 @@ namespace MarketplaceAPI.Controllers
         public IHttpActionResult History([FromUri] bool newFirst = true)
         {
             RequireUser();
-            return Ok(Core.Core.GetUserOrders(newFirst).Select(MapOrder));
+            return Ok(Core.GetUserOrders(newFirst).Select(MapOrder));
         }
 
         [HttpGet, Route("{id:int}")]
         public IHttpActionResult Get(int id)
         {
             var user = RequireUser();
-            var order = Core.Core.Context.Orders.Find(id);
+            var order = Core.Context.Orders.Find(id);
             if (order == null) return NotFound();
-            if (order.UserId != user.Id && !Core.Core.IsAdmin()) return BadRequest("Нет доступа");
+            if (order.UserId != user.Id && !Core.IsAdmin()) return BadRequest("Нет доступа");
 
             return Ok(new
             {

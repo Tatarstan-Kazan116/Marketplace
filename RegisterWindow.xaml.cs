@@ -12,7 +12,7 @@ namespace Marketplace
         {
             try
             {
-                Core.Core.Register(txtLogin.Text, txtPassword.Password, txtPassword2.Password);
+                Core.Register(txtLogin.Text, txtPassword.Password, txtPassword2.Password);
                 MessageBox.Show("Регистрация успешна! Войдите в систему.");
                 new LoginWindow().Show();
                 this.Close();

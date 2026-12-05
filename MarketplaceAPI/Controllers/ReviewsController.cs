@@ -16,7 +16,7 @@ namespace MarketplaceAPI.Controllers
         [HttpPost, Route("")]
         public IHttpActionResult Create([FromBody] CreateReviewDto dto)
         {
-            try { RequireUser(); Core.Core.AddReview(dto.ProductId, dto.Score, dto.Comment); return Ok(); }
+            try { RequireUser(); Core.AddReview(dto.ProductId, dto.Score, dto.Comment); return Ok(); }
             catch (Exception ex) { return BadRequest(ex.Message); }
         }
     }

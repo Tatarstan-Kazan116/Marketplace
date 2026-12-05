@@ -9,13 +9,13 @@ namespace Marketplace.Pages
         public OrderHistoryPage()
         {
             InitializeComponent();
-            if (!Core.Core.IsUser()) { MessageBox.Show("Войдите в систему"); return; }
+            if (!Core.IsUser()) { MessageBox.Show("Войдите в систему"); return; }
             LoadOrders(true);
         }
 
         private void LoadOrders(bool newFirst)
         {
-            lstOrders.ItemsSource = Core.Core.GetUserOrders(newFirst);
+            lstOrders.ItemsSource = Core.GetUserOrders(newFirst);
         }
 
         private void SortNew_Click(object sender, RoutedEventArgs e) => LoadOrders(true);

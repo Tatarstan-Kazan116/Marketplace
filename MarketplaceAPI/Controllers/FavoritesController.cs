@@ -17,7 +17,7 @@ namespace MarketplaceAPI.Controllers
         public IHttpActionResult GetAll()
         {
             RequireUser();
-            return Ok(Core.Core.GetUserFavorites().Select(f => new
+            return Ok(Core.GetUserFavorites().Select(f => new
             {
                 f.Id,
                 f.ProductId,
@@ -31,14 +31,14 @@ namespace MarketplaceAPI.Controllers
         [HttpPost, Route("toggle/{productId:int}")]
         public IHttpActionResult Toggle(int productId)
         {
-            try { RequireUser(); Core.Core.ToggleFavorite(productId); return Ok(); }
+            try { RequireUser(); Core.ToggleFavorite(productId); return Ok(); }
             catch (Exception ex) { return BadRequest(ex.Message); }
         }
 
         [HttpPost, Route("move-to-cart/{productId:int}")]
         public IHttpActionResult MoveToCart(int productId)
         {
-            try { RequireUser(); Core.Core.MoveFavoriteToCart(productId); return Ok(); }
+            try { RequireUser(); Core.MoveFavoriteToCart(productId); return Ok(); }
             catch (Exception ex) { return BadRequest(ex.Message); }
         }
     }

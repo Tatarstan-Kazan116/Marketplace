@@ -10,7 +10,7 @@ namespace Marketplace.Pages
         public OrderDetailsPage(int orderId)
         {
             InitializeComponent();
-            var order = Core.Core.Context.Orders.Find(orderId);
+            var order = Core.Context.Orders.Find(orderId);
             if (order == null) return;
 
             lblHeader.Text = $"Заказ №{order.Id}";

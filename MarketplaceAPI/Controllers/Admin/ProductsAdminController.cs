@@ -19,7 +19,7 @@ namespace MarketplaceAPI.Controllers.Admin
             try
             {
                 RequireAdmin();
-                Core.Core.AddProduct(dto.Name, dto.Price, dto.Description, dto.CategoryId,
+                Core.AddProduct(dto.Name, dto.Price, dto.Description, dto.CategoryId,
                     dto.ImagePath, dto.StockQuantity, dto.PackQuantity, dto.IsAvailable);
                 return Ok();
             }
@@ -32,7 +32,7 @@ namespace MarketplaceAPI.Controllers.Admin
             try
             {
                 RequireAdmin();
-                Core.Core.UpdateProduct(id, dto.Name, dto.Price, dto.Description, dto.CategoryId,
+                Core.UpdateProduct(id, dto.Name, dto.Price, dto.Description, dto.CategoryId,
                     dto.ImagePath, dto.StockQuantity, dto.PackQuantity, dto.IsAvailable);
                 return Ok();
             }
@@ -43,7 +43,7 @@ namespace MarketplaceAPI.Controllers.Admin
         public IHttpActionResult Delete(int id)
         {
             RequireAdmin();
-            Core.Core.DeleteProduct(id);
+            Core.DeleteProduct(id);
             return Ok();
         }
     }

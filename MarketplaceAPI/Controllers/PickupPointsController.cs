@@ -11,6 +11,6 @@ namespace MarketplaceAPI.Controllers
     public class PickupPointsController : ApiController
     {
         [HttpGet, Route("")]
-        public IHttpActionResult GetAll() => Ok(Core.Core.GetPickupPoints().Select(p => new { p.Id, p.Name, p.Address }));
+        public IHttpActionResult GetAll() => Ok(Core.GetPickupPoints().Select(p => new { p.Id, p.Name, p.Address }));
     }
 }

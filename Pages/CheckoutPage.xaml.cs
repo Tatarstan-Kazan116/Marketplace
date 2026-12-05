@@ -20,13 +20,13 @@ namespace Marketplace.Pages
 
         private void Init()
         {
-            if (!Core.Core.IsUser()) { MessageBox.Show("Войдите в систему"); return; }
-            cmbPVZ.ItemsSource = Core.Core.GetPickupPoints();
+            if (!Core.IsUser()) { MessageBox.Show("Войдите в систему"); return; }
+            cmbPVZ.ItemsSource = Core.GetPickupPoints();
             if (cmbPVZ.Items.Count > 0) cmbPVZ.SelectedIndex = 0;
 
             decimal total = _buyNowProductId.HasValue
-                ? Core.Core.Context.Products.Find(_buyNowProductId.Value).Price * _buyNowQty
-                : Core.Core.GetCartTotal();
+                ? Core.Context.Products.Find(_buyNowProductId.Value).Price * _buyNowQty
+                : Core.GetCartTotal();
             lblTotal.Text = $"Сумма: {total} ₽";
 
             if (total < 600)
@@ -49,9 +49,9 @@ namespace Marketplace.Pages
 
                 Orders order;
                 if (_buyNowProductId.HasValue)
-                    order = Core.Core.BuyNow(_buyNowProductId.Value, _buyNowQty, deliveryType, pvzId, address);
+                    order = Core.BuyNow(_buyNowProductId.Value, _buyNowQty, deliveryType, pvzId, address);
                 else
-                    order = Core.Core.Checkout(deliveryType, pvzId, address);
+                    order = Core.Checkout(deliveryType, pvzId, address);
 
                 MessageBox.Show($"Заказ №{order.Id} успешно оформлен!\nСумма: {order.TotalSum} ₽");
                 NavigationService.GoBack();

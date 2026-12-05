@@ -16,7 +16,7 @@ namespace MarketplaceAPI.Controllers.Admin
         public IHttpActionResult GetAll()
         {
             RequireAdmin();
-            return Ok(Core.Core.GetAllOrders().Select(o => new
+            return Ok(Core.GetAllOrders().Select(o => new
             {
                 o.Id,
                 Date = o.OrderDate.ToString("dd.MM.yyyy HH:mm"),
@@ -31,7 +31,7 @@ namespace MarketplaceAPI.Controllers.Admin
         public IHttpActionResult ChangeStatus(int id, [FromBody] string newStatus)
         {
             RequireAdmin();
-            Core.Core.UpdateOrderStatus(id, newStatus);
+            Core.UpdateOrderStatus(id, newStatus);
             return Ok();
         }
     }

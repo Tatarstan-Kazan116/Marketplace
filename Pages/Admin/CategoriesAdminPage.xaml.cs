@@ -11,12 +11,12 @@ namespace Marketplace.Pages.Admin
     public partial class CategoriesAdminPage : Page
     {
         public CategoriesAdminPage() { InitializeComponent(); Load(); }
-        private void Load() => dg.ItemsSource = Core.Core.GetCategories();
+        private void Load() => dg.ItemsSource = Core.GetCategories();
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtName.Text)) return;
-            Core.Core.AddCategory(txtName.Text);
+            Core.AddCategory(txtName.Text);
             txtName.Text = "";
             Load();
         }
@@ -24,14 +24,14 @@ namespace Marketplace.Pages.Admin
         private void Edit_Click(object sender, RoutedEventArgs e)
         {
             int id = (int)((Button)sender).Tag;
-            var c = Core.Core.Context.Categories.Find(id);
+            var c = Core.Context.Categories.Find(id);
             var win = new Window { Title = "Редактирование", Width = 350, Height = 180, WindowStartupLocation = WindowStartupLocation.CenterScreen };
             var sp = new StackPanel { Margin = new Thickness(15) };
             var tb = new TextBox { Text = c.Name };
             sp.Children.Add(new TextBlock { Text = "Название:" });
             sp.Children.Add(tb);
             var btn = new Button { Content = "Сохранить", Margin = new Thickness(0, 10, 0, 0) };
-            btn.Click += (s, ev) => { Core.Core.UpdateCategory(id, tb.Text); win.Close(); Load(); };
+            btn.Click += (s, ev) => { Core.UpdateCategory(id, tb.Text); win.Close(); Load(); };
             sp.Children.Add(btn);
             win.Content = sp;
             win.ShowDialog();
@@ -41,7 +41,7 @@ namespace Marketplace.Pages.Admin
         {
             if (MessageBox.Show("Удалить?", "", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
-                Core.Core.DeleteCategory((int)((Button)sender).Tag);
+                Core.DeleteCategory((int)((Button)sender).Tag);
                 Load();
             }
         }

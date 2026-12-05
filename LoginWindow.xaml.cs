@@ -12,7 +12,7 @@ namespace Marketplace
         {
             try
             {
-                Core.Core.CurrentUser = Core.Core.Login(txtLogin.Text, txtPassword.Password);
+                Core.CurrentUser = Core.Login(txtLogin.Text, txtPassword.Password);
                 var main = new MainWindow();
                 main.Show();
                 this.Close();

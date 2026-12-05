@@ -11,6 +11,6 @@ namespace MarketplaceAPI.Controllers
     public class CategoriesController : ApiController
     {
         [HttpGet, Route("")]
-        public IHttpActionResult GetAll() => Ok(Core.Core.GetCategories().Select(c => new { c.Id, c.Name }));
+        public IHttpActionResult GetAll() => Ok(Core.GetCategories().Select(c => new { c.Id, c.Name }));
     }
 }

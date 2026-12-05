@@ -20,12 +20,12 @@ namespace MarketplaceAPI.Controllers.Base
             if (!int.TryParse(authHeader.Parameter, out int userId))
                 throw new HttpResponseException(Request.CreateErrorResponse(HttpStatusCode.Unauthorized, "Неверный токен"));
 
-            var user = Core.Core.Context.Users.FirstOrDefault(u => u.Id == userId);
+            var user = Core.Context.Users.FirstOrDefault(u => u.Id == userId);
             if (user == null)
                 throw new HttpResponseException(Request.CreateErrorResponse(HttpStatusCode.Unauthorized, "Пользователь не найден"));
 
             // Для совместимости с Core (статический CurrentUser)
-            Core.Core.CurrentUser = user;
+            Core.CurrentUser = user;
             return user;
         }
 

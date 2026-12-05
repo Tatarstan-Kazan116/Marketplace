@@ -10,9 +10,9 @@ namespace Marketplace
         public MainWindow()
         {
             InitializeComponent();
-            lblUser.Text = $"👤 {Core.Core.CurrentUser.Login} ({Core.Core.CurrentUser.Roles.RoleName})";
+            lblUser.Text = $"👤 {Core.CurrentUser.Login} ({Core.CurrentUser.Roles.RoleName})";
 
-            if (Core.Core.IsAdmin())
+            if (Core.IsAdmin())
             {
                 btnAdminProducts.Visibility = Visibility.Visible;
                 btnAdminCategories.Visibility = Visibility.Visible;
@@ -25,7 +25,7 @@ namespace Marketplace
 
         private void Logout_Click(object sender, RoutedEventArgs e)
         {
-            Core.Core.CurrentUser = null;
+            Core.CurrentUser = null;
             new LoginWindow().Show();
             this.Close();
         }

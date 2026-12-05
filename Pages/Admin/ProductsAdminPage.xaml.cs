@@ -15,7 +15,7 @@ namespace Marketplace.Pages.Admin
             Load();
         }
 
-        private void Load() => dg.ItemsSource = Core.Core.Context.Products.ToList();
+        private void Load() => dg.ItemsSource = Core.Context.Products.ToList();
 
         private void Add_Click(object sender, RoutedEventArgs e) => EditProduct(null);
         private void Edit_Click(object sender, RoutedEventArgs e) => EditProduct((int)((Button)sender).Tag);
@@ -23,15 +23,15 @@ namespace Marketplace.Pages.Admin
         {
             if (MessageBox.Show("Удалить товар?", "", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
-                Core.Core.DeleteProduct((int)((Button)sender).Tag);
+                Core.DeleteProduct((int)((Button)sender).Tag);
                 Load();
             }
         }
 
         private void EditProduct(int? id)
         {
-            var p = id.HasValue ? Core.Core.Context.Products.Find(id.Value) : new Products { IsAvailable = true, PackQuantity = 1 };
-            var cats = Core.Core.GetCategories();
+            var p = id.HasValue ? Core.Context.Products.Find(id.Value) : new Products { IsAvailable = true, PackQuantity = 1 };
+            var cats = Core.GetCategories();
 
             var win = new Window { Title = id.HasValue ? "Редактирование" : "Добавление", Width = 450, Height = 550, WindowStartupLocation = WindowStartupLocation.CenterScreen };
             var sp = new StackPanel { Margin = new Thickness(15) };
@@ -67,10 +67,10 @@ namespace Marketplace.Pages.Admin
                 try
                 {
                     if (id.HasValue)
-                        Core.Core.UpdateProduct(id.Value, tbName.Text, decimal.Parse(tbPrice.Text), tbDesc.Text,
+                        Core.UpdateProduct(id.Value, tbName.Text, decimal.Parse(tbPrice.Text), tbDesc.Text,
                             (int)cmbCat.SelectedValue, tbImg.Text, int.Parse(tbStock.Text), int.Parse(tbPack.Text), cbAvail.IsChecked == true);
                     else
-                        Core.Core.AddProduct(tbName.Text, decimal.Parse(tbPrice.Text), tbDesc.Text,
+                        Core.AddProduct(tbName.Text, decimal.Parse(tbPrice.Text), tbDesc.Text,
                             (int)cmbCat.SelectedValue, tbImg.Text, int.Parse(tbStock.Text), int.Parse(tbPack.Text), cbAvail.IsChecked == true);
                     win.Close();
                     Load();
